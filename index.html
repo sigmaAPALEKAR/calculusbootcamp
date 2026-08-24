@@ -1,0 +1,177 @@
+<html>
+<head>
+	<meta charset="utf-8">
+	<link rel="stylesheet" type="text/css" href="style.css?v=6"/>
+	<link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Oswald" rel="stylesheet">
+	<title>calculus boot camp simulator</title>
+	<meta name="description" content="grow your calculus empire">
+	<meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport'/>
+</head>
+<body>
+	<div id="container">
+		<main>
+			<div id="title">calculus boot camp simulator v1.8</div>
+			<div id="time">played for 0:00:00</div>
+
+			<input type="file" name="file" id="customImage" accept="image/*"/>
+			<label for="customImage" id="uploadLabel"><img id="uploadIcon" style="width:22px;height:22px;padding-right:9px"><span>choose a custom image</span></label>
+
+			<div id="xptonextlevel">
+				<span style="position:relative;top:10%">xp to next level: <span id="xptonextlevelnumber">20</span></span>
+			</div>
+			<div id="level">
+				<span style="position:relative;top:3%">level: <span id="levelnumber">0</span></span>
+			</div>
+			<div id="bonusdamage">
+				<span style="position:relative;top:3%"><span id="multipliernumber">1x</span> bonus <br>problems/sec</span>
+			</div>
+			<div id="bgbar"></div>
+			<div id="bar" style="text-align:center;overflow-x:visible;white-space:nowrap;transition:0.2s"><span style="position:relative;top:-0.2vw;margin-left:0.5vw">current xp: <span id="xp">0</span></span></div>
+
+			<div class="item1">
+				<div id="thingsHeader" style="font-size:1.9vw;font-weight:bold;display:none">things</div>
+				<div id="ownedList"></div>
+			</div>
+
+			<div class="item2">
+				<div id="upgradesHeader" style="font-size:1.9vw;font-weight:bold;display:none">upgrades</div>
+				<span id="damage" style="display:none">total problems/sec: <span id="totalDamage">0</span></span>
+				<br>
+				<span id="clickBonusText" style="display:none">problems/click: <span id="clickDamage">1</span></span>
+				<hr size="1" noshade color="black" id="line2" style="display:none">
+				<div id="upgradeList"></div>
+			</div>
+
+			<!-- the big clickable -->
+			<div onmousedown="return false">
+				<img id="middleIcon">
+				<div id="middleContent">
+					<div id="middleCounter">Problems Solved: <span id="score">0</span> <span style="position:relative;bottom:5px;font-size:1vw" id="damageAdded">+ 0/sec</span></div>
+					<div id="amountAdded"></div>
+				</div>
+			</div>
+
+			<div id="middle"></div>
+
+			<div id="bottomLeft">
+				<button onclick="toggleMusic()" style="background-color:#7c7c7c;color:white">Toggle Music</button>
+				<br>
+				<button onclick="toggleAudio()" style="background-color:#606060;color:white">Toggle Audio</button>
+				<br>
+				<button onclick="showMenu()">show menu</button>
+				<span id="menu">
+					<button onclick="Save()">save</button>
+					<button onclick="DeleteSave()">delete save</button>
+					<button onclick="Load()">load save</button>
+				</span>
+			</div>
+
+			<div id="bottomRight" align="right"><span id="saved"></span></div>
+
+			<button onclick="ShowGambling()" id="gamblingButton" style="display:none">gambling</button>
+			<button onclick="ShowPrestige()" id="prestigeButton" style="display:none">graduate</button>
+
+			<div id="prestigeGainDiv"><span id="prestigeGainText"></span>x bonus problems/sec from graduating</div>
+			<div id="pathDiv"><b>your path</b><br><span id="pathText"></span></div>
+		</main>
+	</div>
+
+	<div id="panelBackdrop" onclick="CloseAllPanels()"></div>
+
+	<div id="gambling">
+		<div class="panelTitle">calculus gambling</div>
+		exact problems: <span id="scoreGamble" style="pointer-events:auto">0</span>
+
+		<hr>
+		would you rather... for 2x
+		<br>
+		<button onclick="WouldYouRather()" style="width:100%;background-color:#7b1010">seventh period</button>
+
+		<hr>
+		25% chance to get 3x
+		<br>
+		<button onclick="Gamble(1)" style="width:100%;background-color:#bababa">gamble</button>
+
+		<hr>
+		12% chance to get 6x
+		<br>
+		<button onclick="Gamble(2)" style="width:100%;background-color:#a3a3a3">gamble</button>
+
+		<hr>
+		6% chance to get 12x
+		<br>
+		<button onclick="Gamble(3)" style="width:100%;background-color:#777777">gamble</button>
+
+		<hr>
+		3% chance to get 24x
+		<br>
+		<button onclick="Gamble(4)" style="width:100%;background-color:#595959">gamble</button>
+
+		<hr>
+		1% chance to get 50x
+		<br>
+		<button onclick="Gamble(5)" style="width:100%;background-color:#262626">gamble</button>
+
+		<hr>
+		trig showdown for 2.5x
+		<br>
+		<button onclick="TrigShowdown('sin')" style="width:31.5%;background-color:#7f8c8d">sin</button>
+		<button onclick="TrigShowdown('cos')" style="width:31.5%;background-color:#95a5a6">cos</button>
+		<button onclick="TrigShowdown('tan')" style="width:31.5%;background-color:#2c3e50">tan</button>
+
+		<hr>
+		AP Physics C free response for 8x
+		<br>
+		<button onclick="PhysicsC()" style="width:100%;background-color:#1F3A93">sit the FRQ</button>
+	</div>
+
+	<div id="prestige">
+		<div class="panelTitle">graduate</div>
+		current level: <span id="prestigeLevel">0</span>
+		<br>
+		current total problems/sec: <span id="prestigeDamage">0</span>
+		<br>
+		graduate to gain a permanent <span id="prestigeGain">0</span>x problems/sec increase
+		<br>
+		<button onclick="Prestige()">graduate</button>
+	</div>
+
+	<div id="choiceOverlay">
+		<div id="choiceBox">
+			<div id="choiceTitle"></div>
+			<div id="choiceText"></div>
+			<div id="choiceOptions"></div>
+		</div>
+	</div>
+
+	<div id="wyrOverlay">
+		<div id="wyrBox">
+			<div id="wyrTitle">you walk into seventh period.<br>would you rather it be...</div>
+			<div id="wyrSub">staking <span id="wyrStakeText">0</span> problems &mdash; 50/50 to walk out with double</div>
+			<div id="wyrCards">
+				<div class="wyrCard" id="wyrSafe" onclick="WyrPick('camp')">
+					<div class="wyrName">Calculus Boot Camp</div>
+				</div>
+				<div class="wyrCard" id="wyrOther" onclick="WyrPick('other')">
+					<div class="wyrName">THE OTHER OPTION</div>
+				</div>
+			</div>
+			<button id="wyrLeave" onclick="WyrLeave()">turn around and walk back out</button>
+		</div>
+	</div>
+
+	<div id="modal">
+		<div id="modalBox">
+			<div id="modalTitle"></div>
+			<div id="modalBody"></div>
+			<div id="modalActions"></div>
+		</div>
+	</div>
+
+	<div id="dread"></div>
+	<div id="toast"></div>
+
+	<script type="text/javascript" src="main.js?v=6"></script>
+</body>
+</html>

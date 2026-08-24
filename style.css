@@ -1,0 +1,695 @@
+body {
+	background-repeat: repeat;
+	background-size: cover;
+	background-position: center;
+	overflow: hidden;
+	z-index: -3;
+}
+
+#container {
+	margin-left: auto;
+	margin-right: auto;
+	line-height: 1.8;
+	box-shadow: 2px 2px 5px #888888;
+	font-family: 'Roboto', sans-serif;
+	font-size: 1.1vw;
+	display: absolute;
+	width: 90%;
+	height: 95%;
+	background-color: rgba(255,255,255,0.8);
+	padding: 20px 25px 20px 25px;
+	z-index: -2;
+}
+
+main {
+	-webkit-animation: fadein 2s cubic-bezier(0.215, 0.61, 0.355, 1);
+	animation: fadein 2s cubic-bezier(0.215, 0.61, 0.355, 1);
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	cursor: default;
+}
+
+#title {
+	font-size: 2.6vw;
+	text-align: center;
+	-webkit-animation: jump 1s cubic-bezier(0.215, 0.61, 0.355, 1);
+	animation: jump 1s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+#time {
+	opacity: 0;
+	font-size: 1vw;
+	position: relative;
+	top: -0.8vw;
+	text-align: center;
+	-webkit-animation: jump 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.1s;
+	animation: jump 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.1s;
+	-webkit-animation-fill-mode: forwards;
+	animation-fill-mode: forwards;
+}
+
+/* ---------------- top bar toggles ---------------- */
+#gamblingButton,
+#prestigeButton {
+	position: absolute;
+	top: 1.2vw;
+	z-index: 20;
+}
+#gamblingButton { left: 17vw; background-color: #D35400; }
+#prestigeButton { right: 17vw; background-color: #2C3E50; }
+
+/* ---------------- bottom left controls ---------------- */
+#bottomLeft {
+	line-height: 2;
+	position: absolute;
+	bottom: 3%;
+	left: 0;
+	z-index: 15;
+}
+
+#bottomRight {
+	position: fixed;
+	bottom: 20px;
+	right: 35px;
+	font-family: 'Roboto', sans-serif;
+	font-size: 1vw;
+	color: #fff;
+	text-shadow: 2px 2px 10px #000000;
+	z-index: 15;
+}
+
+/* ---------------- the producer row ---------------- */
+#middle {
+	position: absolute;
+	left: 50%;
+	bottom: 3%;
+	-webkit-transform: translateX(-50%);
+	transform: translateX(-50%);
+	width: 62%;
+	max-height: 26vh;
+	overflow-y: auto;
+	overflow-x: hidden;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-content: flex-start;
+	gap: 0.45vw;
+	padding: 0.4vw;
+	text-align: center;
+	z-index: 10;
+}
+
+#middle button {
+	margin-top: 0;
+	flex: 0 0 auto;
+}
+
+/* ---------------- the big clickable ---------------- */
+#middleContent {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	-webkit-transform: translate(-50%,-50%);
+	transform: translate(-50%,-50%);
+	pointer-events: none;
+}
+
+#middleIcon {
+	position: absolute;
+	margin: auto;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 13vw;
+	height: 13vw;
+	-webkit-transform: translateZ(0);
+	transform: translateZ(0);
+	cursor: pointer;
+	transition: 0.3s;
+	z-index: 9;
+}
+
+#middleIcon:hover {
+	filter: drop-shadow(0px 0px 15px #ffffff);
+}
+
+#middleCounter {
+	pointer-events: none;
+	position: relative;
+	bottom: 8.4vw;
+	text-align: center;
+	font-size: 1.9vw;
+	font-weight: bold;
+	white-space: nowrap;
+	text-shadow: 0 0 6px rgba(255,255,255,0.9);
+}
+
+#amountAdded {
+	pointer-events: none;
+	text-align: center;
+	position: absolute;
+	margin: auto;
+	top: 0.9vw;
+	left: 17vw;
+	right: 0;
+	bottom: 2vw;
+	font-size: 2vw;
+	font-weight: bold;
+	-webkit-animation-duration: 0.6s;
+	animation-duration: 0.6s;
+	-webkit-transform: translateZ(0);
+	transform: translateZ(0);
+	opacity: 0;
+}
+
+/* ---------------- level / xp cluster ---------------- */
+#xptonextlevel {
+	background-color: #E4F1FE;
+	position: absolute;
+	top: 18%;
+	left: 50.75%;
+	-webkit-transform: translate(-50%);
+	transform: translate(-50%);
+	font-size: 1vw;
+	text-align: center;
+	width: 13vw;
+	height: 7.7%;
+	border-radius: 1.1vw;
+	box-shadow: 2px 2px 5px #888888;
+	z-index: 2;
+}
+
+#bonusdamage {
+	background-color: rgba(255,255,255,0.75);
+	position: absolute;
+	text-align: left;
+	top: 18%;
+	left: 35.5%;
+	-webkit-transform: translate(-50%);
+	transform: translate(-50%);
+	font-size: 0.8vw;
+	padding: 3px 11px;
+	width: 10vw;
+	height: 6.5%;
+	border-radius: 1.1vw;
+	box-shadow: 2px 2px 5px #888888;
+	transition: 0.5s;
+	z-index: 1;
+}
+
+#level {
+	background-color: #E4F1FE;
+	position: absolute;
+	top: 16.5%;
+	left: 40%;
+	-webkit-transform: translate(-50%);
+	transform: translate(-50%);
+	font-size: 1.6vw;
+	text-align: center;
+	width: 10vw;
+	height: 9.2%;
+	border-radius: 1.1vw;
+	box-shadow: 2px 2px 5px #888888;
+	z-index: 3;
+}
+
+#bgbar {
+	background-color: #D2D7D3;
+	position: absolute;
+	top: 22.5%;
+	left: 35vw;
+	width: 30%;
+	font-size: 1vw;
+	text-align: center;
+	height: 3.5%;
+	border-radius: 20px;
+	box-shadow: 2px 2px 5px #888888;
+	z-index: 3;
+}
+
+#bar {
+	background-color: #6BB9F0;
+	position: absolute;
+	top: 22.5%;
+	left: 35vw;
+	width: 0px;
+	height: 3.5%;
+	z-index: 4;
+	border-radius: 20px;
+}
+
+#menu {
+	opacity: 0;
+	position: absolute;
+	left: 6.5vw;
+	top: 66%;
+	transition: 0.5s;
+	width: 20vw;
+	height: 50px;
+}
+
+/* ---------------- custom image picker ---------------- */
+#customImage {
+	width: 0.1px;
+	height: 0.1px;
+	opacity: 0;
+	overflow: hidden;
+	position: absolute;
+	z-index: -1;
+}
+
+#customImage + label {
+	position: absolute;
+	right: 3%;
+	bottom: 31%;
+	height: 30px;
+	padding: 5px 15px 5px 15px;
+	background-color: #F64747;
+	border-radius: 0.5vw;
+	cursor: pointer;
+	font-size: 0.85vw;
+	font-weight: bold;
+	color: white;
+	white-space: nowrap;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	transition: 0.5s;
+	z-index: 15;
+}
+
+#customImage:focus + label,
+#customImage + label:hover {
+	background-color: #e23131;
+}
+
+/* ---------------- side lists ---------------- */
+.item1, .item2 {
+	box-shadow: 0px 0px 5px #888888;
+	background-color: rgba(255,255,255,0.72);
+	position: fixed;
+	top: 3.5%;
+	max-height: 40vh;
+	width: 16vw;
+	overflow-y: auto;
+	overflow-x: hidden;
+	padding: 8px 12px;
+	border-radius: 0.5vw;
+	transition: 0.5s;
+	font-size: 0.85vw;
+	line-height: 1.5;
+	z-index: 5;
+}
+
+.item1 { left: 0.6%; text-align: left; }
+.item2 { right: 0.6%; text-align: right; }
+
+.upgBtn { width: 100%; }
+
+/* ---------------- slide out panels ---------------- */
+#panelBackdrop {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0,0,0,0.35);
+	z-index: 900;
+}
+
+#gambling, #prestige {
+	line-height: 1.75;
+	box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+	font-family: 'Roboto', sans-serif;
+	font-size: 1vw;
+	position: absolute;
+	top: 4.5vw;
+	padding: 0px;
+	height: 0px;
+	width: 0px;
+	z-index: 999;
+	background-color: #ffffff;
+	border-radius: 0.7vw;
+	overflow: hidden;
+	white-space: nowrap;
+	transition: 0.4s;
+}
+
+#gambling { left: 15vw; }
+#prestige { right: 15vw; }
+
+#gambling hr, #prestige hr { border: none; border-top: 1px solid #cfcfcf; margin: 0.35vw 0; }
+
+.panelTitle {
+	font-size: 1.9vw;
+	font-weight: bold;
+	text-align: center;
+	line-height: 1.2;
+	margin-bottom: 0.4vw;
+}
+
+/* ---------------- corner badges ---------------- */
+#prestigeGainDiv, #pathDiv {
+	background-color: rgba(255,255,255,0.8);
+	position: fixed;
+	top: 47.5%;
+	text-align: left;
+	font-size: 0.8vw;
+	padding: 6px 11px;
+	width: 16vw;
+	max-height: 15vh;
+	overflow-y: auto;
+	border-radius: 0.5vw;
+	box-shadow: 2px 2px 5px #888888;
+	line-height: 1.4;
+	z-index: 6;
+	box-sizing: border-box;
+}
+
+#prestigeGainDiv { right: 0.6%; display: none; }
+#pathDiv { left: 0.6%; display: none; }
+
+/* ---------------- buttons ---------------- */
+button {
+	margin-top: 10px;
+	padding: 0.5vw 1vw;
+	font-size: 0.85vw;
+	text-align: center;
+	cursor: pointer;
+	outline: none;
+	color: #fff;
+	border: none;
+	border-radius: 0.75vw;
+	box-shadow: 0 6px #999;
+	background-color: #444444;
+	transition: 0.3s;
+	font-family: 'Roboto', sans-serif;
+	line-height: 1.35;
+}
+
+button:hover { -webkit-filter: brightness(90%); filter: brightness(90%); }
+
+button:active {
+	-webkit-filter: brightness(80%);
+	filter: brightness(80%);
+	box-shadow: 0 3px #666;
+	transform: translateY(2px);
+	transition: 0.05s;
+}
+
+.cantAfford {
+	-webkit-filter: grayscale(80%) brightness(80%);
+	filter: grayscale(80%) brightness(80%);
+}
+
+#redglow:hover { box-shadow: 0px 0px 50px 0.4vw #a30e0e; }
+
+/* ---------------- choice modal ---------------- */
+#choiceOverlay {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0,0,0,0.55);
+	z-index: 5000;
+	font-family: 'Roboto', sans-serif;
+}
+
+#choiceBox {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%,-50%);
+	background: #ffffff;
+	box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+	border-radius: 1vw;
+	padding: 2vw 2.5vw;
+	width: 46vw;
+	text-align: center;
+	-webkit-animation: zoomIn 0.3s cubic-bezier(0.215,0.61,0.355,1);
+	animation: zoomIn 0.3s cubic-bezier(0.215,0.61,0.355,1);
+}
+
+#choiceTitle { font-size: 2.1vw; font-weight: bold; line-height: 1.2; }
+#choiceText { font-size: 1vw; margin-top: 0.6vw; line-height: 1.5; }
+
+.choiceOption {
+	display: block;
+	width: 100%;
+	margin-top: 1vw;
+	font-size: 0.95vw;
+	padding: 0.7vw 1vw;
+	box-shadow: 0 6px #999;
+}
+
+.choiceOption small { opacity: 0.85; font-size: 0.78vw; }
+
+/* ---------------- would you rather ---------------- */
+/* centred with flexbox, NOT with transform: translate(-50%,-50%).
+   the shake animation drives `transform`, so if the box relied on a transform
+   to centre itself the animation would overwrite it and fling the box
+   down-right by half its size. keep #wyrBox transform-free. */
+#wyrOverlay {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0,0,0,0.72);
+	z-index: 5000;
+	font-family: 'Roboto', sans-serif;
+	align-items: center;
+	justify-content: center;
+}
+
+#wyrBox {
+	position: relative;
+	width: 54vw;
+	text-align: center;
+	color: #fff;
+}
+
+#wyrTitle { font-size: 2vw; font-weight: bold; line-height: 1.25; }
+#wyrSub { font-size: 1vw; opacity: 0.85; margin-top: 0.4vw; }
+
+#wyrCards {
+	display: flex;
+	gap: 1.6vw;
+	margin-top: 1.6vw;
+	justify-content: center;
+	align-items: stretch;
+}
+
+.wyrCard {
+	flex: 1 1 0;
+	border-radius: 1vw;
+	padding: 2vw 1.2vw;
+	cursor: pointer;
+	transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+	min-height: 9vw;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+.wyrCard .wyrName { font-size: 1.6vw; font-weight: bold; line-height: 1.25; }
+
+#wyrSafe { background: linear-gradient(160deg,#2f9e63,#1c6b43); color: #fff; }
+#wyrSafe:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 40px rgba(0,0,0,0.55); }
+
+#wyrOther {
+	background: linear-gradient(160deg,#2a2a2a,#0c0c0c);
+	color: #d8d8d8;
+	border: 1px solid #3a1414;
+}
+
+#wyrOther:hover {
+	background: linear-gradient(160deg,#5a0d0d,#140000);
+	color: #ffdcdc;
+	transform: scale(1.03);
+	box-shadow: 0 0 60px rgba(190,0,0,0.75), inset 0 0 40px rgba(0,0,0,0.9);
+	letter-spacing: 0.06vw;
+}
+
+#wyrOther:hover .wyrName {
+	text-shadow: 0 0 12px #ff2d2d, 0 0 30px #8b0000;
+	animation: glitch 0.28s infinite steps(2);
+}
+
+#wyrLeave {
+	margin-top: 1.4vw;
+	background-color: #555;
+	font-size: 0.85vw;
+}
+
+/* the dread layer */
+#dread {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 5300;
+	background:
+		radial-gradient(ellipse at center, rgba(120,0,0,0) 28%, rgba(150,0,0,0.55) 72%, rgba(90,0,0,0.95) 100%);
+	mix-blend-mode: multiply;
+}
+
+body.dread #dread {
+	display: block;
+	animation: flicker 0.13s infinite steps(2);
+}
+
+/* NOTE: never animate a transform on #container - it becomes the containing
+   block for every position:fixed child and the whole layout jumps. Shake only
+   elements that have no fixed-position descendants. */
+body.dread #wyrBox { animation: shake 0.15s infinite; }
+body.dread #wyrTitle { animation: glitch 0.2s infinite steps(2); }
+
+@keyframes flicker {
+	0%   { opacity: 0.35; }
+	40%  { opacity: 1; }
+	55%  { opacity: 0.15; }
+	70%  { opacity: 0.9; }
+	100% { opacity: 0.6; }
+}
+
+@keyframes shake {
+	0%   { transform: translate(0px, 0px); }
+	25%  { transform: translate(2px, -2px); }
+	50%  { transform: translate(-3px, 1px); }
+	75%  { transform: translate(1px, 2px); }
+	100% { transform: translate(0px, 0px); }
+}
+
+@keyframes glitch {
+	0%   { transform: translate(0,0); }
+	33%  { transform: translate(-2px,1px); }
+	66%  { transform: translate(2px,-1px); }
+	100% { transform: translate(0,0); }
+}
+
+/* ---------------- in page dialogs (native prompt/confirm are unusable) ---------------- */
+#modal {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0,0,0,0.6);
+	z-index: 5500;
+	font-family: 'Roboto', sans-serif;
+}
+
+#modalBox {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%,-50%);
+	background: #ffffff;
+	border-radius: 1vw;
+	padding: 1.8vw 2vw;
+	width: 36vw;
+	max-height: 82vh;
+	overflow-y: auto;
+	text-align: center;
+	box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+	animation: zoomIn 0.22s cubic-bezier(0.215,0.61,0.355,1);
+}
+
+#modalTitle { font-size: 1.7vw; font-weight: bold; line-height: 1.25; }
+#modalBody { font-size: 0.95vw; margin-top: 0.6vw; line-height: 1.55; }
+
+#modalActions {
+	margin-top: 1.1vw;
+	display: flex;
+	gap: 0.8vw;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+#modalActions button { margin-top: 0; min-width: 8vw; }
+
+#stakeInput {
+	width: 100%;
+	font-size: 1.15vw;
+	padding: 0.5vw;
+	margin-top: 0.9vw;
+	border: 2px solid #cfcfcf;
+	border-radius: 0.5vw;
+	text-align: center;
+	font-family: 'Roboto', sans-serif;
+	box-sizing: border-box;
+}
+#stakeInput:focus { outline: none; border-color: #5C97BF; }
+
+.stakeQuick { display: flex; gap: 0.5vw; justify-content: center; margin-top: 0.6vw; }
+.stakeQuick button {
+	margin-top: 0;
+	font-size: 0.78vw;
+	background-color: #7f8c8d;
+	min-width: 0;
+	flex: 1 1 0;
+	box-shadow: 0 4px #999;
+}
+
+.frqOpt {
+	display: block;
+	width: 100%;
+	margin-top: 0.55vw;
+	background-color: #5C97BF;
+	font-size: 0.88vw;
+	text-align: left;
+	padding: 0.6vw 1vw;
+	box-shadow: 0 5px #999;
+}
+
+.modalGood #modalTitle { color: #1e8449; }
+.modalBad  #modalTitle { color: #a93226; }
+
+/* ---------------- toast ---------------- */
+#toast {
+	position: fixed;
+	top: 3%;
+	left: 50%;
+	transform: translateX(-50%);
+	background: rgba(0,0,0,0.8);
+	color: #fff;
+	padding: 0.6vw 1.4vw;
+	border-radius: 0.6vw;
+	font-family: 'Roboto', sans-serif;
+	font-size: 1vw;
+	z-index: 6000;
+	opacity: 0;
+	transition: 0.4s;
+	pointer-events: none;
+	text-align: center;
+}
+
+/* ---------------- keyframes ---------------- */
+@-webkit-keyframes growStart { 0% { -webkit-transform: scale(1.0); } 100% { -webkit-transform: scale(0.8); } }
+@keyframes growStart { 0% { transform: scale(1.0); } 100% { transform: scale(0.8); } }
+@-webkit-keyframes grow { 0% { -webkit-transform: scale(0.8); } 100% { -webkit-transform: scale(1.0); } }
+@keyframes grow { 0% { transform: scale(0.8); } 100% { transform: scale(1.0); } }
+@keyframes zoomIn {
+	0% { transform: translate(-50%,-50%) scale(0.4); opacity: 0; }
+	100% { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+}
+@keyframes jump { 0% { transform: translateX(900px); opacity: 0; } 100% { transform: translateX(0px); opacity: 1; } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut {
+	0% { transform: scale(1) translateY(0px); opacity: 0; }
+	55% { opacity: 1; }
+	100% { transform: scale(1) translateY(-2vw); opacity: 0; }
+}
